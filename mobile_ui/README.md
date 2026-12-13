@@ -1,3 +1,3 @@
-# Thiết kế UI Mobile App
+# Thiết kế giao diện Mobile App
 
-Nhánh `web-app` chuẩn bị luồng màn hình, wireframe hoặc prototype và bảng dữ liệu hiển thị cho phụ huynh.
+Nhánh `web-app`. Mobile App là giao diện dự kiến cho phụ huynh. Phần này bàn giao [luồng màn hình](screen-flow.md), [dữ liệu hiển thị](screen-data.md) và [wireframe](wireframes/parent-flow.md).
