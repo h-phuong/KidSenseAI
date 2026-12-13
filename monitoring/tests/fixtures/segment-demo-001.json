@@ -1,0 +1,15 @@
+{
+  "session_id": "session-demo-001",
+  "segment_id": "segment-demo-001",
+  "start_ms": 12500,
+  "end_ms": 14200,
+  "audio_status": "ok",
+  "video_status": "ok",
+  "transcript": "Mày đang làm gì vậy?",
+  "frames": [
+    {
+      "timestamp_ms": 13000,
+      "ref": "monitoring/tests/fixtures/frame-013000.jpg"
+    }
+  ]
+}
