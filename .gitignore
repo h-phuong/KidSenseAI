@@ -1,0 +1,20 @@
+# Cấu hình cục bộ
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Web
+node_modules/
+dist/
+.vite/
+
+# Hệ điều hành
+.DS_Store
+Thumbs.db
