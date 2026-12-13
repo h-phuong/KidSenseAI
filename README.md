@@ -6,8 +6,8 @@ KidSense AI – Hệ thống AI Agent đa phương thức hỗ trợ giám sát,
 
 | Nhánh | Phần phụ trách | Đường dẫn |
 | --- | --- | --- |
-| `monitoring` | Hệ thống giám sát | [monitoring/](monitoring/) và [gói dữ liệu gửi AI](docs/contracts/monitoring-to-ai.md) |
-| `ai-agent` | AI & AI Agent | [ai_agent/](ai_agent/) và [cảnh báo gửi Backend](docs/contracts/ai-to-backend.md) |
+| `monitoring` | Hệ thống giám sát | [monitoring/](monitoring/) |
+| `ai-agent` | AI & AI Agent | [ai_agent/](ai_agent/) |
 | `web-app` | Website demo và kiểm thử, chuẩn bị UI Mobile App | [web/backend/](web/backend/), [web/frontend/](web/frontend/) và [mobile_ui/](mobile_ui/) |
 
 ## Cách phối hợp
