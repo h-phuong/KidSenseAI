@@ -1,0 +1,16 @@
+{
+  "event_id": "event-demo-001",
+  "session_id": "session-demo-001",
+  "segment_id": "segment-demo-001",
+  "start_ms": 12500,
+  "end_ms": 14200,
+  "risk_level": "medium",
+  "reason": "Cảnh báo mô phỏng dùng để kiểm thử giao diện.",
+  "evidence": [
+    {
+      "kind": "transcript",
+      "timestamp_ms": 12500,
+      "text": "Câu thoại mô phỏng."
+    }
+  ]
+}
