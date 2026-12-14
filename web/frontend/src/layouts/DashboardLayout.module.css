@@ -1,0 +1,45 @@
+.layout {
+    display: flex;
+
+    width: 100%;
+    min-height: 100dvh;
+
+    background: var(--color-background);
+}
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-width: 0;
+}
+
+.content {
+    width: 100%;
+    max-width: var(--content-max-width);
+
+    margin: 0 auto;
+    padding: var(--content-padding);
+}
+
+.backdrop {
+    display: none;
+}
+
+@media (max-width: 900px) {
+    .backdrop {
+        display: block;
+
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+
+        border: none;
+        background: rgba(3, 25, 15, 0.5);
+    }
+
+    .content {
+        padding: var(--space-4);
+    }
+}

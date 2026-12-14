@@ -1,7 +1,9 @@
-import DesignSystemPage from './features/design-system/pages/DesignSystemPage'
+import { RouterProvider } from 'react-router-dom'
+
+import { router } from './app/router'
 
 function App() {
-  return <DesignSystemPage />
+  return <RouterProvider router={router} />
 }
 
 export default App

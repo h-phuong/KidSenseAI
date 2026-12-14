@@ -1,0 +1,19 @@
+.breadcrumb {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+}
+
+.breadcrumb span {
+    color: var(--color-primary);
+    font-weight: var(--weight-semibold);
+}
+
+.breadcrumb a:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}

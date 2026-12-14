@@ -1,0 +1,195 @@
+.sidebar {
+    display: flex;
+    flex-direction: column;
+
+    position: sticky;
+    top: 0;
+
+    width: var(--sidebar-width);
+    height: 100dvh;
+    flex-shrink: 0;
+
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+
+    transition: width var(--transition-normal);
+}
+
+.collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+.brandArea {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: var(--header-height);
+    padding: var(--space-4);
+
+    border-bottom: 1px solid var(--primary-500);
+}
+
+.compactBrand {
+    display: none;
+}
+
+.mobileClose {
+    display: none;
+    border: none;
+    color: var(--sidebar-text);
+    background: transparent;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    gap: var(--space-1);
+    padding: var(--space-3);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.sectionLabel {
+    margin: var(--space-5) var(--space-3)
+        var(--space-2);
+
+    color: var(--sidebar-text-muted);
+
+    font-size: 10px;
+    font-weight: var(--weight-semibold);
+
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    min-height: 46px;
+    padding: var(--space-3);
+
+    color: var(--sidebar-text);
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+
+    transition: background-color var(--transition-fast);
+}
+
+.link svg {
+    flex-shrink: 0;
+}
+
+.linkLabel {
+    white-space: nowrap;
+}
+
+.link:hover {
+    background: var(--sidebar-hover);
+}
+
+.link.active {
+    background: var(--sidebar-active);
+    color: var(--sidebar-active-text);
+    font-weight: var(--weight-semibold);
+}
+
+.sidebar :focus-visible {
+    outline-color: var(--neutral-200);
+}
+
+.footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+
+    padding: var(--space-4);
+
+    border-top: 1px solid var(--primary-500);
+}
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+
+    white-space: nowrap;
+}
+
+.profile strong {
+    font-size: var(--font-sm);
+}
+
+.profile span {
+    color: var(--sidebar-text-muted);
+    font-size: var(--font-xs);
+}
+
+.collapsed .brandArea,
+.collapsed .footer,
+.collapsed .link {
+    justify-content: center;
+}
+
+.collapsed .fullBrand,
+.collapsed .sectionLabel,
+.collapsed .profile,
+.collapsed .linkLabel {
+    display: none;
+}
+
+.collapsed .compactBrand {
+    display: block;
+}
+
+@media (max-width: 900px) {
+    .sidebar,
+    .collapsed {
+        display: none;
+        position: fixed;
+        inset: 0 auto 0 0;
+
+        width: min(280px, 86vw);
+        z-index: 100;
+    }
+
+    .mobileOpen {
+        display: flex;
+    }
+
+    .mobileClose {
+        display: flex;
+        padding: var(--space-2);
+    }
+
+    .collapsed .fullBrand,
+    .collapsed .sectionLabel,
+    .collapsed .linkLabel {
+        display: block;
+    }
+
+    .collapsed .profile {
+        display: flex;
+    }
+
+    .collapsed .compactBrand {
+        display: none;
+    }
+
+    .collapsed .link,
+    .collapsed .footer {
+        justify-content: flex-start;
+    }
+
+    .collapsed .brandArea {
+        justify-content: space-between;
+    }
+}
