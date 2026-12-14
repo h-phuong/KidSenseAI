@@ -9,6 +9,10 @@ import {
   useMonitoringStore,
 } from '../stores/monitoringStore'
 
+import {
+  useAlertStore,
+} from '../../alerts/stores/alertStore'
+
 export function useSimulation() {
   const sessionId = useMonitoringStore(
     (state) => state.session.id,
@@ -28,6 +32,10 @@ export function useSimulation() {
 
   const incrementElapsed = useMonitoringStore(
     (state) => state.incrementElapsed,
+  )
+
+  const captureAlert = useAlertStore(
+    (state) => state.captureAlert,
   )
 
   useEffect(() => {
@@ -51,15 +59,39 @@ export function useSimulation() {
           return
         }
 
+        const previousCount =
+          state.metrics.processedSegments
+
         const nextSequence =
-          state.metrics.processedSegments + 1
+          previousCount + 1
 
         const packet = createSimulationPacket(
           sessionId,
           nextSequence,
         )
 
+        // Update Live Monitoring.
         receivePacket(packet)
+
+        const updatedState =
+          useMonitoringStore.getState()
+
+        const packetAccepted =
+          updatedState.session.id === sessionId &&
+          updatedState.metrics.processedSegments ===
+            previousCount + 1
+
+        // Archive evidence only when the packet
+        // was successfully accepted.
+        if (
+          packetAccepted &&
+          packet.alert
+        ) {
+          captureAlert(
+            packet,
+            updatedState.session,
+          )
+        }
       },
 
       SIMULATION_INTERVAL_MS,
@@ -67,15 +99,28 @@ export function useSimulation() {
 
     const elapsedTimer = window.setInterval(
       () => {
-        incrementElapsed()
+        const state =
+          useMonitoringStore.getState()
+
+        if (
+          state.session.status === 'running' &&
+          state.session.id === sessionId
+        ) {
+          incrementElapsed()
+        }
       },
 
       1000,
     )
 
     return () => {
-      window.clearInterval(simulationTimer)
-      window.clearInterval(elapsedTimer)
+      window.clearInterval(
+        simulationTimer,
+      )
+
+      window.clearInterval(
+        elapsedTimer,
+      )
     }
   }, [
     status,
@@ -83,5 +128,6 @@ export function useSimulation() {
     sessionId,
     receivePacket,
     incrementElapsed,
+    captureAlert,
   ])
 }

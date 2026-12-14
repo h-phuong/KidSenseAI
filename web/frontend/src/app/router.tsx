@@ -11,6 +11,12 @@ import DashboardPage
 import LiveMonitoringPage
   from '../features/live-monitoring/pages/LiveMonitoringPage'
 
+import AlertCenterPage
+  from '../features/alerts/pages/AlertCenterPage'
+
+import AlertDetailPage
+  from '../features/alerts/pages/AlertDetailPage'
+
 import DesignSystemPage
   from '../features/design-system/pages/DesignSystemPage'
 
@@ -36,6 +42,16 @@ export const router = createBrowserRouter([
       },
 
       {
+        path: 'alerts',
+        element: <AlertCenterPage />,
+      },
+
+      {
+        path: 'alerts/:id',
+        element: <AlertDetailPage />,
+      },
+
+      {
         path: 'design-system',
         element: <DesignSystemPage />,
       },
@@ -45,7 +61,8 @@ export const router = createBrowserRouter([
           (item) =>
             item.path !== '/' &&
             item.path !== '/design-system' &&
-            item.path !== '/live-monitoring',
+            item.path !== '/live-monitoring' &&
+            item.path !== '/alerts',
         )
         .map((item) => ({
           path: item.path.slice(1),
@@ -57,17 +74,6 @@ export const router = createBrowserRouter([
             />
           ),
         })),
-
-      {
-        path: 'alerts/:id',
-
-        element: (
-          <PlaceholderPage
-            title="Alert Detail"
-            description="Review AI analysis and evidence."
-          />
-        ),
-      },
 
       {
         path: '*',
