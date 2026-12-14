@@ -1,91 +1,96 @@
-import { useEffect, useState } from 'react'
+import {
+  useMemo,
+  useState,
+  useEffect,
+} from 'react'
 
-import { getDashboardData } from '../api/dashboardApi'
+import {
+  useAlertStore,
+} from '../../alerts/stores/alertStore'
+
+import {
+  useMonitoringStore,
+} from '../../live-monitoring/stores/monitoringStore'
+
+import {
+  buildDashboardData,
+} from '../utils/dashboardAnalytics'
 
 import type {
-  DashboardData,
   DashboardPeriod,
 } from '../types/dashboard.types'
-
-interface DashboardState {
-  data: DashboardData | null
-  loading: boolean
-  error: string | null
-}
 
 export function useDashboard() {
   const [period, setPeriod] =
     useState<DashboardPeriod>('today')
 
-  const [refreshKey, setRefreshKey] =
-    useState(0)
+  const [currentTime, setCurrentTime] =
+    useState(() => Date.now())
 
-  const [state, setState] =
-    useState<DashboardState>({
-      data: null,
-      loading: true,
-      error: null,
-    })
+  const alerts = useAlertStore(
+    (state) => state.alerts,
+  )
+
+  const session = useMonitoringStore(
+    (state) => state.session,
+  )
+
+  const metrics = useMonitoringStore(
+    (state) => state.metrics,
+  )
+
+  const connections = useMonitoringStore(
+    (state) => state.connections,
+  )
 
   useEffect(() => {
-    let cancelled = false
-
-    async function loadDashboard() {
-      try {
-        const data =
-          await getDashboardData(period)
-
-        if (!cancelled) {
-          setState({
-            data,
-            loading: false,
-            error: null,
-          })
-        }
-      } catch {
-        if (!cancelled) {
-          setState({
-            data: null,
-            loading: false,
-            error: 'Unable to load dashboard data.',
-          })
-        }
-      }
-    }
-
-    void loadDashboard()
+    const timer = window.setInterval(
+      () => setCurrentTime(Date.now()),
+      1000,
+    )
 
     return () => {
-      cancelled = true
+      window.clearInterval(timer)
     }
-  }, [period, refreshKey])
+  }, [])
+
+  const data = useMemo(
+    () =>
+      buildDashboardData({
+        alerts,
+        session,
+        metrics,
+        connections,
+        period,
+        now: new Date(currentTime),
+      }),
+    [
+      alerts,
+      session,
+      metrics,
+      connections,
+      period,
+      currentTime,
+    ],
+  )
 
   function changePeriod(
     nextPeriod: DashboardPeriod,
   ) {
-    if (nextPeriod === period) return
-
-    setState((previous) => ({
-      ...previous,
-      loading: true,
-      error: null,
-    }))
-
     setPeriod(nextPeriod)
+    setCurrentTime(Date.now())
   }
 
   function refresh() {
-    setState((previous) => ({
-      ...previous,
-      loading: true,
-      error: null,
-    }))
-
-    setRefreshKey((previous) => previous + 1)
+    setCurrentTime(Date.now())
   }
 
   return {
-    ...state,
+    data,
+
+    loading: false,
+    error: null,
+
     period,
     changePeriod,
     refresh,

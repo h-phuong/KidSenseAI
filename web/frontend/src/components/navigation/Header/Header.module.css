@@ -38,11 +38,57 @@
 
     border: 1px solid var(--color-border-light);
     border-radius: var(--radius-md);
+
+    cursor: pointer;
+
+    transition: background-color 180ms ease;
 }
 
 .iconButton:hover {
     background: var(--color-surface-hover);
 }
+
+.iconButton:focus-visible {
+    outline: 2px solid #839958;
+    outline-offset: 3px;
+}
+
+/* Notification Bell */
+
+.notificationButton {
+    position: relative;
+}
+
+.notificationBadge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+
+    padding: 0 4px;
+
+    color: #FFFFFF;
+    background: var(--color-danger, #B42318);
+
+    border: 2px solid var(--header-bg, #FFFDF7);
+    border-radius: 999px;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+/* Account */
 
 .separator {
     width: 1px;
@@ -71,6 +117,8 @@
     color: var(--color-text-muted);
     font-size: var(--font-xs);
 }
+
+/* Responsive */
 
 @media (max-width: 1200px) {
     .accountInfo {

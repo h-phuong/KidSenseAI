@@ -1,13 +1,10 @@
-import { Link } from 'react-router-dom'
-
-import {
-  PanelLeft,
-  Bell,
-} from 'lucide-react'
+import { PanelLeft } from 'lucide-react'
 
 import Avatar from '../../common/Avatar'
 import SearchBar from '../SearchBar/SearchBar'
 import Breadcrumb from '../Breadcrumb/Breadcrumb'
+
+import NotificationBell from './NotificationBell'
 
 import styles from './Header.module.css'
 
@@ -41,14 +38,7 @@ export default function Header({
           <SearchBar />
         </div>
 
-        <Link
-          to="/alerts"
-          className={styles.iconButton}
-          aria-label="Open alert center"
-          title="Alert Center"
-        >
-          <Bell size={21} />
-        </Link>
+        <NotificationBell />
 
         <div className={styles.separator} />
 
