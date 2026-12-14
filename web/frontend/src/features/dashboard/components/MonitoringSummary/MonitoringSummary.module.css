@@ -1,0 +1,168 @@
+.card {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-5);
+}
+
+.header h2 {
+    font-size: var(--font-lg);
+}
+
+.header p {
+    margin-top: var(--space-2);
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.session {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-5);
+    padding: var(--space-5);
+
+    color: var(--neutral-200);
+    background: var(--primary-700);
+
+    border-radius: var(--radius-lg);
+}
+
+.device {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-3);
+}
+
+.deviceIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+
+    background: var(--primary-500);
+
+    border-radius: var(--radius-md);
+}
+
+.deviceInfo {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+
+    gap: var(--space-1);
+}
+
+.deviceInfo strong {
+    color: var(--neutral-200);
+    font-size: var(--font-sm);
+}
+
+.deviceInfo span {
+    color: var(--secondary-300);
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+
+    overflow-wrap: anywhere;
+}
+
+.sessionStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    color: var(--neutral-200);
+    font-size: var(--font-xs);
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+
+    border-radius: var(--radius-full);
+}
+
+.active .dot {
+    background: var(--secondary-300);
+}
+
+.idle .dot {
+    background: #D5AB57;
+}
+
+.stopped .dot {
+    background: #FCA5A5;
+}
+
+.metrics {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--space-4);
+
+    padding-top: var(--space-4);
+
+    border-top: 1px solid var(--primary-500);
+}
+
+.metric {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-2);
+}
+
+.metric span {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    color: var(--secondary-300);
+    font-size: var(--font-xs);
+}
+
+.metric strong {
+    color: var(--neutral-200);
+
+    font-family: var(--font-secondary);
+    font-size: var(--font-xl);
+    font-variant-numeric: tabular-nums;
+}
+
+.link {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    margin-top: auto;
+    padding: var(--space-3);
+
+    color: var(--secondary-700);
+    background: var(--secondary-50);
+
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.link span {
+    flex: 1;
+}
+
+.link:hover {
+    background: var(--secondary-100);
+}

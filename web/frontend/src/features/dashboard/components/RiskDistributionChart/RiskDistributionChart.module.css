@@ -1,0 +1,98 @@
+.card {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-4);
+
+    min-width: 0;
+}
+
+.header h2 {
+    font-size: var(--font-lg);
+}
+
+.header p {
+    margin-top: var(--space-2);
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.chartArea {
+    display: flex;
+    justify-content: center;
+}
+
+.chart {
+    position: relative;
+
+    width: 100%;
+    max-width: 260px;
+    height: 205px;
+}
+
+.center {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+
+    pointer-events: none;
+}
+
+.center strong {
+    color: var(--color-primary);
+
+    font-family: var(--font-secondary);
+    font-size: var(--font-3xl);
+    line-height: var(--line-height-tight);
+}
+
+.center span {
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+}
+
+.legend {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3);
+}
+
+.legendItem {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    font-size: var(--font-sm);
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+
+    flex-shrink: 0;
+
+    border-radius: var(--radius-full);
+}
+
+.label {
+    flex: 1;
+
+    color: var(--color-text-secondary);
+}
+
+.percentage {
+    min-width: 54px;
+
+    color: var(--color-text-muted);
+
+    text-align: right;
+    font-family: var(--font-secondary);
+    font-size: var(--font-xs);
+}

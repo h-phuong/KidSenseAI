@@ -1,0 +1,77 @@
+.metric {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+
+    min-height: 166px;
+
+    transition:
+        transform var(--transition-fast),
+        box-shadow var(--transition-fast);
+}
+
+.metric:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.labelRow {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-3);
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+
+    color: var(--color-primary);
+    background: var(--secondary-100);
+
+    border-radius: var(--radius-md);
+}
+
+.value {
+    display: block;
+
+    color: var(--color-primary);
+
+    font-family: var(--font-secondary);
+    font-size: var(--font-3xl);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums;
+
+    line-height: var(--line-height-tight);
+    overflow-wrap: anywhere;
+}
+
+.description {
+    margin-top: auto;
+
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+}
+
+.danger .icon {
+    color: var(--color-danger);
+    background: var(--color-danger-bg);
+}
+
+.danger .value {
+    color: var(--color-danger);
+}
+
+.warning .icon {
+    color: var(--risk-medium);
+    background: var(--risk-medium-bg);
+}

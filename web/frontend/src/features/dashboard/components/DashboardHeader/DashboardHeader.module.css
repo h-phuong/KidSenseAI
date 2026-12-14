@@ -1,0 +1,128 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-5);
+}
+
+.heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.eyebrow {
+    color: var(--secondary-700);
+
+    font-size: var(--font-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: 1.5px;
+}
+
+.heading h1 {
+    font-size: var(--font-2xl);
+}
+
+.heading p {
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.filter {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    min-height: 44px;
+    padding: 0 var(--space-3);
+
+    color: var(--color-primary);
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.filter select {
+    color: var(--color-primary);
+    background: transparent;
+
+    border: none;
+
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+}
+
+.refresh {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    color: var(--color-primary);
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.refresh:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+}
+
+.refresh:disabled {
+    opacity: 0.5;
+}
+
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+.liveLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    gap: var(--space-2);
+
+    padding: 0 var(--space-4);
+
+    color: var(--button-primary-text);
+    background: var(--button-primary-bg);
+
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.liveLink:hover {
+    background: var(--button-primary-hover);
+}
+
+@media (max-width: 600px) {
+    .actions {
+        width: 100%;
+    }
+
+    .filter {
+        flex: 1;
+    }
+
+    .liveLink {
+        width: 100%;
+    }
+}

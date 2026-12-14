@@ -1,169 +1,182 @@
-import { Link } from 'react-router-dom'
-
 import {
-  Bell,
-  ShieldAlert,
-  Mail,
-  Monitor,
-  Radio,
-  ChartNoAxesCombined,
+  Info,
+  RefreshCw,
+  AlertCircle,
 } from 'lucide-react'
 
 import Card from '../../../components/common/Card'
+import Button from '../../../components/common/Button'
 import Badge from '../../../components/common/Badge'
+
+import DashboardHeader
+  from '../components/DashboardHeader/DashboardHeader'
+
+import MetricsOverview
+  from '../components/MetricsOverview/MetricsOverview'
+
+import RiskActivityChart
+  from '../components/RiskActivityChart/RiskActivityChart'
+
+import RiskDistributionChart
+  from '../components/RiskDistributionChart/RiskDistributionChart'
+
+import SystemPipeline
+  from '../components/SystemPipeline/SystemPipeline'
+
+import RecentAlerts
+  from '../components/RecentAlerts/RecentAlerts'
+
+import MonitoringSummary
+  from '../components/MonitoringSummary/MonitoringSummary'
+
+import { useDashboard }
+  from '../hooks/useDashboard'
 
 import styles from './DashboardPage.module.css'
 
-const metrics = [
-  {
-    label: "Today's alerts",
-    icon: Bell,
-  },
-  {
-    label: 'High risk alerts',
-    icon: ShieldAlert,
-  },
-  {
-    label: 'Unread alerts',
-    icon: Mail,
-  },
-  {
-    label: 'Connected devices',
-    icon: Monitor,
-  },
-]
-
-const services = [
-  'Monitoring System',
-  'AI Agent',
-  'Backend API',
-  'Database',
-]
-
 export default function DashboardPage() {
+  const {
+    data,
+    loading,
+    error,
+    period,
+    changePeriod,
+    refresh,
+  } = useDashboard()
+
+  const updatedTime = data
+    ? new Intl.DateTimeFormat('en-GB', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        timeZone: 'Asia/Ho_Chi_Minh',
+      }).format(new Date(data.updatedAt))
+    : null
+
   return (
     <div className={styles.page}>
-      <header className={styles.heading}>
-        <div>
-          <span className={styles.eyebrow}>
-            KIDSENSE AI / WORKSPACE
-          </span>
+      <DashboardHeader
+        period={period}
+        loading={loading}
+        onPeriodChange={changePeriod}
+        onRefresh={refresh}
+      />
 
-          <h1>Overview Dashboard</h1>
-
-          <p>
-            Monitor content. Understand risks.
-            Stay informed.
-          </p>
-        </div>
-
-        <Link
-          to="/live-monitoring"
-          className={styles.primaryLink}
+      {data?.mode === 'demo' && (
+        <div
+          className={styles.demoNotice}
+          role="status"
         >
-          <Radio size={19} />
-          Live Monitoring
-        </Link>
-      </header>
+          <div className={styles.noticeContent}>
+            <Info size={18} />
 
-      <div className={styles.notice}>
-        <Badge variant="info">
-          UI Development
-        </Badge>
+            <Badge variant="info">
+              Demo Mode
+            </Badge>
 
-        <span>
-          Monitoring data is not connected yet.
-        </span>
-      </div>
+            <span>
+              Simulated monitoring data.
+              AI Agent is not connected yet.
+            </span>
+          </div>
 
-      <section
-        className={styles.metrics}
-        aria-label="Monitoring summary"
-      >
-        {metrics.map((metric) => {
-          const Icon = metric.icon
+          {updatedTime && (
+            <span className={styles.updatedAt}>
+              Updated: {updatedTime}
+            </span>
+          )}
+        </div>
+      )}
 
-          return (
-            <Card key={metric.label}>
-              <div className={styles.metricLabel}>
-                <span className={styles.metricIcon}>
-                  <Icon size={19} />
-                </span>
-
-                {metric.label}
-              </div>
-
-              <strong className={styles.metricValue}>
-                —
-              </strong>
-
-              <p className={styles.muted}>
-                Awaiting data
-              </p>
-            </Card>
-          )
-        })}
-      </section>
-
-      <section className={styles.mainGrid}>
+      {loading && (
         <Card>
-          <h2>Risk Activity</h2>
+          <div
+            className={styles.loading}
+            role="status"
+          >
+            <RefreshCw
+              size={30}
+              className={styles.spinner}
+            />
 
-          <div className={styles.empty}>
-            <ChartNoAxesCombined size={38} />
-
-            <strong>Awaiting monitoring data</strong>
+            <strong>Loading dashboard</strong>
 
             <p>
-              Risk activity will appear after the
-              monitoring pipeline is connected.
+              Preparing monitoring data...
             </p>
           </div>
         </Card>
+      )}
 
+      {!loading && error && (
         <Card>
-          <h2>System Pipeline</h2>
+          <div
+            className={styles.error}
+            role="alert"
+          >
+            <AlertCircle size={36} />
 
-          <div className={styles.services}>
-            {services.map((service) => (
-              <div
-                key={service}
-                className={styles.service}
-              >
-                <span>{service}</span>
+            <h2>Unable to load dashboard</h2>
 
-                <Badge variant="unknown">
-                  Unknown
-                </Badge>
-              </div>
-            ))}
+            <p>{error}</p>
+
+            <Button onClick={refresh}>
+              <RefreshCw size={16} />
+              Try Again
+            </Button>
           </div>
         </Card>
-      </section>
+      )}
 
-      <Card>
-        <div className={styles.cardHeader}>
-          <h2>Recent Alerts</h2>
+      {!loading && !error && data && (
+        <>
+          <MetricsOverview
+            metrics={data.metrics}
+          />
 
-          <Link
-            to="/alerts"
-            className={styles.textLink}
+          <section
+            className={styles.chartGrid}
+            aria-label="Risk analytics"
           >
-            View all alerts
-          </Link>
-        </div>
+            <RiskActivityChart
+              data={data.riskActivity}
+            />
 
-        <div className={styles.empty}>
-          <Bell size={30} />
+            <RiskDistributionChart
+              data={data.riskDistribution}
+            />
+          </section>
 
-          <strong>No alert data available</strong>
+          <SystemPipeline
+            services={data.pipeline}
+          />
 
-          <p>
-            Alerts will appear here when the
-            AI Agent integration is ready.
-          </p>
-        </div>
-      </Card>
+          <section
+            className={styles.bottomGrid}
+            aria-label="Recent monitoring information"
+          >
+            <RecentAlerts
+              alerts={data.recentAlerts}
+            />
+
+            <MonitoringSummary
+              data={data.monitoring}
+            />
+          </section>
+
+          <footer className={styles.footer}>
+            <span>
+              KidSense AI — Overview Dashboard
+            </span>
+
+            <span>
+              {data.mode === 'demo'
+                ? 'Simulated data for UI development'
+                : 'Live monitoring workspace'}
+            </span>
+          </footer>
+        </>
+      )}
     </div>
   )
 }

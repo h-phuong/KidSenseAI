@@ -1,0 +1,141 @@
+.card {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-5);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-3);
+}
+
+.header h2 {
+    font-size: var(--font-lg);
+}
+
+.header p {
+    margin-top: var(--space-2);
+
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.summary {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.pipeline {
+    display: grid;
+
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+
+    gap: var(--space-3);
+}
+
+.service {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3);
+    padding: var(--space-4);
+
+    min-width: 0;
+
+    background: var(--color-surface-alt);
+
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
+}
+
+.serviceHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--color-primary);
+    background: var(--secondary-100);
+
+    border-radius: var(--radius-md);
+}
+
+.indicator {
+    width: 9px;
+    height: 9px;
+
+    border-radius: var(--radius-full);
+}
+
+.online {
+    background: var(--status-online);
+
+    box-shadow:
+        0 0 0 4px var(--color-success-bg);
+}
+
+.offline {
+    background: var(--status-offline);
+}
+
+.connecting {
+    background: var(--status-connecting);
+
+    animation: realtime-pulse 1.5s infinite;
+}
+
+.unknown {
+    background: var(--status-idle);
+}
+
+.service strong {
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
+}
+
+.service p {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+    line-height: var(--line-height-normal);
+}
+
+.status {
+    margin-top: auto;
+}
+
+@media (max-width: 1350px) {
+    .pipeline {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .pipeline {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .pipeline {
+        grid-template-columns: 1fr;
+    }
+}
