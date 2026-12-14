@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+    <title>KidSense AI Care Shield</title>
+
+    <path
+        d="M50 10L85 24V48C85 70 69 85 50 92C31 85 15 70 15 48V24Z"
+        stroke="#F7F4D5"
+        stroke-width="4"
+        stroke-linejoin="round"
+    />
+
+    <path
+        d="M50 72C27 56 24 44 35 36C41 32 48 37 50 41C54 35 62 32 68 37C80 48 66 62 50 72Z"
+        fill="#839958"
+    />
+
+    <circle cx="50" cy="27" r="4" fill="#F7F4D5"/>
+</svg>

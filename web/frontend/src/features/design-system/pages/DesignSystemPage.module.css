@@ -1,3 +1,7 @@
+/* ========================================
+   PAGE LAYOUT
+   ======================================== */
+
 .page {
     width: 100%;
     max-width: 1200px;
@@ -7,6 +11,10 @@
 
     animation: fade-in var(--transition-normal);
 }
+
+/* ========================================
+   HEADER
+   ======================================== */
 
 .header {
     display: flex;
@@ -21,37 +29,9 @@
         1px solid var(--color-border);
 }
 
-.brand {
-    display: flex;
-    align-items: center;
-
-    gap: var(--space-3);
-}
-
-.brand h2 {
-    font-size: var(--font-xl);
-}
-
-.brand p {
-    color: var(--color-text-secondary);
-    font-size: var(--font-xs);
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 52px;
-    height: 52px;
-
-    flex-shrink: 0;
-
-    color: var(--neutral-200);
-    background: var(--color-primary);
-
-    border-radius: var(--radius-lg);
-}
+/* ========================================
+   INTRODUCTION
+   ======================================== */
 
 .introduction {
     display: flex;
@@ -79,6 +59,10 @@
     color: var(--color-text-secondary);
 }
 
+/* ========================================
+   SECTIONS
+   ======================================== */
+
 .section {
     display: flex;
     flex-direction: column;
@@ -96,6 +80,73 @@
 
     font-size: var(--font-xl);
 }
+
+.sectionDescription {
+    color: var(--color-text-secondary);
+
+    font-size: var(--font-sm);
+}
+
+/* ========================================
+   BRAND IDENTITY
+   ======================================== */
+
+.brandGrid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: var(--space-5);
+}
+
+.brandDark,
+.brandLight {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 240px;
+
+    padding: var(--space-8);
+}
+
+.brandDark {
+    background: var(--primary-700);
+
+    border-color: var(--primary-700);
+}
+
+.brandLight {
+    background: var(--neutral-200);
+}
+
+.brandVariants {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: var(--space-6);
+}
+
+.brandSample {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    gap: var(--space-3);
+}
+
+.brandSample small {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-xs);
+}
+
+/* ========================================
+   COLOR SYSTEM
+   ======================================== */
 
 .colorGrid {
     display: grid;
@@ -115,6 +166,7 @@
     margin-top: var(--space-2);
 
     color: var(--color-text-secondary);
+
     font-size: var(--font-sm);
 }
 
@@ -143,6 +195,10 @@
     overflow-wrap: anywhere;
 }
 
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
 .typography {
     display: flex;
     flex-direction: column;
@@ -160,9 +216,15 @@
 
 .metric {
     font-family: var(--font-secondary);
+
     font-size: var(--font-2xl);
+
     font-variant-numeric: tabular-nums;
 }
+
+/* ========================================
+   COMPONENT PREVIEW
+   ======================================== */
 
 .componentRow {
     display: flex;
@@ -172,21 +234,42 @@
     gap: var(--space-3);
 }
 
+/* ========================================
+   FOOTER
+   ======================================== */
+
 .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-4);
+
     padding-top: var(--space-6);
 
-    border-top: 1px solid var(--color-border);
+    border-top:
+        1px solid var(--color-border);
 
     color: var(--color-text-muted);
+
     font-size: var(--font-sm);
 }
+
+.footer p {
+    text-align: right;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
 
 @media (max-width: 768px) {
     .page {
         padding: var(--space-5);
     }
 
-    .colorGrid {
+    .colorGrid,
+    .brandGrid {
         grid-template-columns: 1fr;
     }
 
@@ -197,5 +280,23 @@
 
     .introduction h1 {
         font-size: var(--font-2xl);
+    }
+
+    .brandVariants {
+        justify-content: center;
+    }
+
+    .brandDark,
+    .brandLight {
+        min-height: 200px;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .footer p {
+        text-align: left;
     }
 }

@@ -1,13 +1,15 @@
 import {
-  ShieldCheck,
   Bell,
   Radio,
   Palette,
+  Shield,
 } from 'lucide-react'
 
 import Button from '../../../components/common/Button'
 import Card from '../../../components/common/Card'
 import Badge from '../../../components/common/Badge'
+
+import Brand from '../../../components/navigation/Brand'
 
 import styles from './DesignSystemPage.module.css'
 
@@ -35,22 +37,21 @@ const brandColors = [
 export default function DesignSystemPage() {
   return (
     <main className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.brand}>
-          <div className={styles.logo}>
-            <ShieldCheck size={28} />
-          </div>
 
-          <div>
-            <h2>KidSense AI</h2>
-            <p>Realtime Monitoring System</p>
-          </div>
-        </div>
+      {/* Header */}
+
+      <header className={styles.header}>
+        <Brand
+          variant="light"
+          size="md"
+        />
 
         <Badge variant="info">
           Design System v1.0
         </Badge>
       </header>
+
+      {/* Introduction */}
 
       <section className={styles.introduction}>
         <span className={styles.eyebrow}>
@@ -65,6 +66,81 @@ export default function DesignSystemPage() {
           realtime alerts.
         </p>
       </section>
+
+      {/* Brand Identity */}
+
+      <section className={styles.section}>
+        <h2>
+          <Shield size={22} />
+          Brand Identity
+        </h2>
+
+        <p className={styles.sectionDescription}>
+          Care Shield — protection, intelligence
+          and care.
+        </p>
+
+        <div className={styles.brandGrid}>
+          <Card className={styles.brandDark}>
+            <Brand
+              variant="dark"
+              size="lg"
+              orientation="vertical"
+            />
+          </Card>
+
+          <Card className={styles.brandLight}>
+            <Brand
+              variant="light"
+              size="lg"
+              orientation="vertical"
+            />
+          </Card>
+        </div>
+
+        <Card>
+          <div className={styles.brandVariants}>
+            <div className={styles.brandSample}>
+              <Brand
+                variant="light"
+                size="sm"
+              />
+
+              <small>Small</small>
+            </div>
+
+            <div className={styles.brandSample}>
+              <Brand
+                variant="light"
+                size="md"
+              />
+
+              <small>Medium</small>
+            </div>
+
+            <div className={styles.brandSample}>
+              <Brand
+                variant="light"
+                size="lg"
+              />
+
+              <small>Large</small>
+            </div>
+
+            <div className={styles.brandSample}>
+              <Brand
+                variant="light"
+                size="md"
+                compact
+              />
+
+              <small>Compact</small>
+            </div>
+          </div>
+        </Card>
+      </section>
+
+      {/* Brand Colors */}
 
       <section className={styles.section}>
         <h2>
@@ -96,13 +172,17 @@ export default function DesignSystemPage() {
         </div>
       </section>
 
+      {/* Typography */}
+
       <section className={styles.section}>
         <h2>Typography</h2>
 
         <Card>
           <div className={styles.typography}>
             <h1>Overview Dashboard</h1>
+
             <h2>Live Monitoring</h2>
+
             <h3>Alert Review Center</h3>
 
             <p>
@@ -122,6 +202,8 @@ export default function DesignSystemPage() {
           </div>
         </Card>
       </section>
+
+      {/* Button Components */}
 
       <section className={styles.section}>
         <h2>Button Components</h2>
@@ -152,6 +234,8 @@ export default function DesignSystemPage() {
           </div>
         </Card>
       </section>
+
+      {/* Risk & System Status */}
 
       <section className={styles.section}>
         <h2>Risk & System Status</h2>
@@ -189,11 +273,22 @@ export default function DesignSystemPage() {
         </Card>
       </section>
 
+      {/* Footer */}
+
       <footer className={styles.footer}>
-        KidSense AI — Design System 1.0
-        <br />
-        Frontend UI Foundation
+        <Brand
+          variant="light"
+          size="sm"
+          showTagline={false}
+        />
+
+        <p>
+          Design System 1.0
+          <br />
+          Frontend UI Foundation
+        </p>
       </footer>
+
     </main>
   )
 }

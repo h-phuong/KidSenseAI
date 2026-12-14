@@ -1,0 +1,155 @@
+/* ========================================
+   KIDSENSE AI — BRAND COMPONENT
+   ======================================== */
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 0;
+
+    gap: var(--space-3);
+
+    user-select: none;
+}
+
+/* ========================================
+   LOGO
+   ======================================== */
+
+.logoWrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--brand-logo-size);
+    height: var(--brand-logo-size);
+
+    flex-shrink: 0;
+}
+
+.logo {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* ========================================
+   BRAND CONTENT
+   ======================================== */
+
+.content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-1);
+}
+
+.name {
+    font-family: var(--font-primary);
+
+    font-size: var(--brand-name-size);
+    font-weight: var(--weight-bold);
+
+    line-height: var(--line-height-tight);
+
+    letter-spacing: var(--tracking-tight);
+
+    white-space: nowrap;
+}
+
+.tagline {
+    font-family: var(--font-secondary);
+
+    font-size: var(--brand-tagline-size);
+    font-weight: var(--weight-medium);
+
+    line-height: var(--line-height-normal);
+
+    white-space: nowrap;
+}
+
+/* ========================================
+   LIGHT BACKGROUND VARIANT
+   ======================================== */
+
+.light .name {
+    color: var(--color-primary);
+}
+
+.light .tagline {
+    color: var(--secondary-700);
+}
+
+/* ========================================
+   DARK BACKGROUND VARIANT
+   ======================================== */
+
+.dark .name {
+    color: var(--neutral-200);
+}
+
+.dark .tagline {
+    color: var(--secondary-300);
+}
+
+/* ========================================
+   SIZE VARIANTS
+   ======================================== */
+
+.sm {
+    --brand-logo-size: 36px;
+    --brand-name-size: 16px;
+    --brand-tagline-size: 10px;
+
+    gap: var(--space-2);
+}
+
+.md {
+    --brand-logo-size: 48px;
+    --brand-name-size: 20px;
+    --brand-tagline-size: 11px;
+}
+
+.lg {
+    --brand-logo-size: 64px;
+    --brand-name-size: 28px;
+    --brand-tagline-size: 13px;
+
+    gap: var(--space-4);
+}
+
+/* ========================================
+   ORIENTATION
+   ======================================== */
+
+.horizontal {
+    flex-direction: row;
+}
+
+.vertical {
+    flex-direction: column;
+
+    justify-content: center;
+
+    text-align: center;
+}
+
+.vertical .content {
+    align-items: center;
+}
+
+/* ========================================
+   COMPACT MODE
+   ======================================== */
+
+.compact {
+    justify-content: center;
+
+    gap: 0;
+}
