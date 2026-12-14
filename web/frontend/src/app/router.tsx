@@ -2,13 +2,20 @@ import {
   createBrowserRouter,
 } from 'react-router-dom'
 
-import DashboardLayout from '../layouts/DashboardLayout'
+import DashboardLayout
+  from '../layouts/DashboardLayout'
 
-import DashboardPage from '../features/dashboard/pages/DashboardPage'
+import DashboardPage
+  from '../features/dashboard/pages/DashboardPage'
 
-import DesignSystemPage from '../features/design-system/pages/DesignSystemPage'
+import LiveMonitoringPage
+  from '../features/live-monitoring/pages/LiveMonitoringPage'
 
-import PlaceholderPage from '../components/feedback/PlaceholderPage/PlaceholderPage'
+import DesignSystemPage
+  from '../features/design-system/pages/DesignSystemPage'
+
+import PlaceholderPage
+  from '../components/feedback/PlaceholderPage/PlaceholderPage'
 
 import { allNavigation } from './navigation'
 
@@ -22,15 +29,23 @@ export const router = createBrowserRouter([
         index: true,
         element: <DashboardPage />,
       },
+
+      {
+        path: 'live-monitoring',
+        element: <LiveMonitoringPage />,
+      },
+
       {
         path: 'design-system',
         element: <DesignSystemPage />,
       },
 
       ...allNavigation
-        .filter((item) =>
-          item.path !== '/' &&
-          item.path !== '/design-system',
+        .filter(
+          (item) =>
+            item.path !== '/' &&
+            item.path !== '/design-system' &&
+            item.path !== '/live-monitoring',
         )
         .map((item) => ({
           path: item.path.slice(1),
@@ -45,6 +60,7 @@ export const router = createBrowserRouter([
 
       {
         path: 'alerts/:id',
+
         element: (
           <PlaceholderPage
             title="Alert Detail"
@@ -55,6 +71,7 @@ export const router = createBrowserRouter([
 
       {
         path: '*',
+
         element: (
           <PlaceholderPage
             title="Page Not Found"
@@ -64,8 +81,10 @@ export const router = createBrowserRouter([
       },
     ],
   },
+
   {
     path: '/login',
+
     element: (
       <PlaceholderPage
         title="Login"

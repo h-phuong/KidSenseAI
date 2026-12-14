@@ -1,0 +1,146 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.header h2 {
+    font-size: var(--font-lg);
+}
+
+.header p {
+    margin-top: var(--space-1);
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.filter {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.filter select {
+    color: var(--color-primary);
+    background: transparent;
+    border: none;
+    font-size: var(--font-sm);
+}
+
+.summary {
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+}
+
+.list {
+    display: flex;
+    flex-direction: column;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: var(--space-1);
+}
+
+.event {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.event:last-child {
+    border-bottom: none;
+}
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+}
+
+.info {
+    color: #2563A6;
+    background: #E3EEF9;
+}
+
+.success {
+    color: #28754A;
+    background: #E4EFDF;
+}
+
+.warning {
+    color: #92520C;
+    background: #FCE9BF;
+}
+
+.danger {
+    color: #B42318;
+    background: #FDE3DF;
+}
+
+.content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    gap: var(--space-1);
+}
+
+.content strong {
+    font-size: var(--font-sm);
+    font-weight: var(--weight-medium);
+    overflow-wrap: anywhere;
+}
+
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+}
+
+.time {
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+    font-variant-numeric: tabular-nums;
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    min-height: 260px;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 500px) {
+    .event {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .content {
+        min-width: 120px;
+    }
+}

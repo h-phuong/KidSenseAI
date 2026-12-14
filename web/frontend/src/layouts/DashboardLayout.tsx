@@ -1,17 +1,32 @@
 import { useEffect, useState } from 'react'
 import { Outlet } from 'react-router-dom'
 
-import Sidebar from '../components/navigation/Sidebar/Sidebar'
-import Header from '../components/navigation/Header/Header'
+import Sidebar
+  from '../components/navigation/Sidebar/Sidebar'
+
+import Header
+  from '../components/navigation/Header/Header'
+
+import {
+  useSimulation,
+} from '../features/live-monitoring/hooks/useSimulation'
 
 import styles from './DashboardLayout.module.css'
 
 export default function DashboardLayout() {
-  const [collapsed, setCollapsed] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
+  const [collapsed, setCollapsed] =
+    useState(false)
+
+  const [mobileOpen, setMobileOpen] =
+    useState(false)
+
+  // Run simulation throughout the dashboard workspace.
+  useSimulation()
 
   function toggleSidebar() {
-    if (window.matchMedia('(max-width: 900px)').matches) {
+    if (
+      window.matchMedia('(max-width: 900px)').matches
+    ) {
       setMobileOpen((previous) => !previous)
     } else {
       setCollapsed((previous) => !previous)
@@ -31,12 +46,26 @@ export default function DashboardLayout() {
       }
     }
 
-    window.addEventListener('keydown', handleKeyDown)
-    window.addEventListener('resize', handleResize)
+    window.addEventListener(
+      'keydown',
+      handleKeyDown,
+    )
+
+    window.addEventListener(
+      'resize',
+      handleResize,
+    )
 
     return () => {
-      window.removeEventListener('keydown', handleKeyDown)
-      window.removeEventListener('resize', handleResize)
+      window.removeEventListener(
+        'keydown',
+        handleKeyDown,
+      )
+
+      window.removeEventListener(
+        'resize',
+        handleResize,
+      )
     }
   }, [])
 
@@ -58,7 +87,9 @@ export default function DashboardLayout() {
       />
 
       <div className={styles.workspace}>
-        <Header onToggleSidebar={toggleSidebar} />
+        <Header
+          onToggleSidebar={toggleSidebar}
+        />
 
         <main className={styles.content}>
           <Outlet />

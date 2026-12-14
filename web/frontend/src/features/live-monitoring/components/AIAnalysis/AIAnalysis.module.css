@@ -1,0 +1,135 @@
+.card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.header,
+.heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.header {
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.heading svg {
+    color: var(--secondary-700);
+    flex-shrink: 0;
+}
+
+.header h2 {
+    font-size: var(--font-lg);
+}
+
+.header p {
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+}
+
+.category {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.category span {
+    color: var(--secondary-700);
+    font-size: var(--font-xs);
+}
+
+.category strong {
+    color: var(--color-primary);
+    font-size: var(--font-lg);
+}
+
+.confidence {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.confidenceLabel {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--font-sm);
+}
+
+.track {
+    height: 9px;
+    overflow: hidden;
+    background: var(--secondary-100, #DFE7D2);
+    border-radius: var(--radius-full);
+}
+
+.fill {
+    height: 100%;
+    background: var(--color-secondary, #839958);
+    border-radius: var(--radius-full);
+    transition: width 300ms ease;
+}
+
+.reason,
+.recommendation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+}
+
+.reason {
+    background: var(--color-surface-alt);
+}
+
+.recommendation {
+    background: var(--color-beige, #F7F4D5);
+}
+
+.reason h3,
+.recommendation h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-sm);
+}
+
+.reason p,
+.recommendation p {
+    font-size: var(--font-sm);
+    line-height: 1.7;
+    color: var(--color-text-secondary);
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: auto;
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+}
+
+.footer span {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+    text-align: center;
+    font-size: var(--font-sm);
+}

@@ -1,0 +1,33 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--secondary-700);
+    font-size: var(--font-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: 1.5px;
+}
+
+.header h1 {
+    font-size: var(--font-2xl);
+}
+
+.header p {
+    margin-top: var(--space-2);
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.mode {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-primary);
+}

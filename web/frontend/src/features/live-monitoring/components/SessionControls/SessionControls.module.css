@@ -1,0 +1,69 @@
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+}
+
+.device {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    flex: 1;
+}
+
+.deviceIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    background: var(--secondary-100);
+    border-radius: var(--radius-lg);
+}
+
+.deviceInfo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.deviceInfo > span {
+    font-family: var(--font-mono);
+    font-size: var(--font-xs);
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+@media (max-width: 650px) {
+    .device {
+        flex-basis: 100%;
+    }
+
+    .actions {
+        width: 100%;
+    }
+
+    .actions > button {
+        flex: 1;
+    }
+}
