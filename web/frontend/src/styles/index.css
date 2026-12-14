@@ -1,0 +1,24 @@
+/* ========================================
+   KIDSENSE AI — DESIGN SYSTEM ENTRY
+   ======================================== */
+
+/* Design Tokens */
+
+@import "./tokens/colors.css";
+@import "./tokens/typography.css";
+@import "./tokens/spacing.css";
+@import "./tokens/radius.css";
+@import "./tokens/shadows.css";
+
+/* Themes */
+
+@import "./themes/light.css";
+
+/* Base Styles */
+
+@import "./reset.css";
+@import "./globals.css";
+
+/* Motion */
+
+@import "./animations.css";

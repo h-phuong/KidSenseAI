@@ -1,0 +1,77 @@
+:root {
+    /* ========================================
+       KIDSENSE AI — COLOR TOKENS
+       ======================================== */
+
+    /* Primary: Dark Green */
+
+    --primary-50: #edf3ef;
+    --primary-100: #d4e2d9;
+    --primary-300: #91af9d;
+    --primary-500: #456f58;
+    --primary-700: #0a3323;
+    --primary-800: #06271a;
+    --primary-900: #03190f;
+
+    /* Secondary: Moss Green */
+
+    --secondary-50: #f0f3e9;
+    --secondary-100: #dfe7d2;
+    --secondary-200: #bdcca2;
+    --secondary-300: #a1b47c;
+    --secondary-500: #839958;
+    --secondary-700: #61763d;
+    --secondary-900: #415127;
+
+    /* Neutral: Beige */
+
+    --neutral-0: #ffffff;
+    --neutral-50: #fffdf7;
+    --neutral-100: #fcfaed;
+    --neutral-200: #f7f4d5;
+    --neutral-300: #ebe7c4;
+    --neutral-400: #d8d3ab;
+    --neutral-500: #ada77f;
+    --neutral-700: #706c50;
+
+    /* Brand Colors */
+
+    --color-primary: var(--primary-700);
+    --color-secondary: var(--secondary-500);
+    --color-beige: var(--neutral-200);
+
+    /* Semantic Colors */
+
+    --color-success: #28754a;
+    --color-success-bg: #e4efdf;
+
+    --color-warning: #a66313;
+    --color-warning-bg: #fce9bf;
+
+    --color-danger: #b42318;
+    --color-danger-bg: #fde3df;
+
+    --color-info: #2563a6;
+    --color-info-bg: #e3eefb;
+
+    /* Risk Levels */
+
+    --risk-low: #28754a;
+    --risk-low-bg: #e4efdf;
+
+    --risk-medium: #92520c;
+    --risk-medium-bg: #fce9bf;
+
+    --risk-high: #b42318;
+    --risk-high-bg: #fde3df;
+
+    --risk-unknown: #706c50;
+    --risk-unknown-bg: #ebe7c4;
+
+    /* Connection States */
+
+    --status-online: #28754a;
+    --status-offline: #b42318;
+    --status-connecting: #a66313;
+    --status-idle: #706c50;
+}
