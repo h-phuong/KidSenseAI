@@ -18,3 +18,7 @@ dist/
 # Hệ điều hành
 .DS_Store
 Thumbs.db
+
+# Dataset lưu ngoài Git
+/datasets/raw/
+/datasets/processed/
