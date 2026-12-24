@@ -10,4 +10,4 @@ KidSense AI – Hệ thống AI Agent đa phương thức hỗ trợ giám sát,
 | --- | --- | --- |
 | `monitoring` | Hệ thống giám sát, thu dữ liệu và STT | `monitoring/` |
 | `ai-agent` | Phân tích đa phương thức và quyết định cảnh báo | `ai_agent/` |
-| `web-app` | Backend, Website demo và thiết kế Mobile UI | `web/backend/`, `web/frontend/`, `mobile_ui/` |
+| `web-app` | Backend, Website demo và thiết kế Mobile UI | `web/backend/`, `web/frontend/` |
